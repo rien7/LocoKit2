@@ -296,18 +296,30 @@ public enum TimelineRecorder {
 
         // scale sleep cycles based on time at unknown place:
         // - first 2 minutes: 6 seconds (quick wake detection)
-        // - 2-60 minutes: scale from 6 to 30 seconds
-        // - after 60 minutes: cap at 30 seconds (matches Arc Timeline)
+        // - 2-10 minutes: scale from 6 to 30 seconds (upstream reached 30 at 60 minutes)
+        // - 10-30 minutes: scale from 30 to `stationarySleepCycleCap`
+        // - after 30 minutes: `stationarySleepCycleCap` (upstream: fixed 30 seconds)
+        // PA-CENTER PATCH: the host does not assign LocoKit places, so this fallback is the
+        // only path; a 30 s GPS probe all day was the dominant stationary drain.
         let sleepMinutes = recordingEnded.age / 60
+        let cap = max(30, stationarySleepCycleCap)
         if sleepMinutes < 2 {
             await loco.setSleepCycleDuration(6)
-        } else if sleepMinutes <= 60 {
-            let duration = 6 + ((sleepMinutes - 2) / 58 * (30 - 6))
+        } else if sleepMinutes <= 10 {
+            let duration = 6 + ((sleepMinutes - 2) / 8 * (30 - 6))
+            await loco.setSleepCycleDuration(duration)
+        } else if sleepMinutes <= 30 {
+            let duration = 30 + ((sleepMinutes - 10) / 20 * (cap - 30))
             await loco.setSleepCycleDuration(duration)
         } else {
-            await loco.setSleepCycleDuration(30)
+            await loco.setSleepCycleDuration(cap)
         }
     }
+
+    /// PA-CENTER PATCH: longest sleep-cycle (GPS probe) interval once the recorder has been
+    /// stationary at an unknown place for 30 minutes. Upstream behaviour is 30 seconds;
+    /// the host may raise it to trade later departure detection for battery.
+    public static var stationarySleepCycleCap: TimeInterval = 30
 
     static var canStartSleeping: Bool {
         get async {
