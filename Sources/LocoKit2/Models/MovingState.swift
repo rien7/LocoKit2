@@ -15,9 +15,9 @@ public enum MovingState: Int, Codable, Sendable {
 
     public var stringValue: String {
         switch self {
-        case .uncertain: return String(localized: "uncertain", bundle: .module)
-        case .stationary: return String(localized: "stationary", bundle: .module)
-        case .moving: return String(localized: "moving", bundle: .module)
+        case .uncertain: return String(localized: "uncertain", bundle: .locoKit2)
+        case .stationary: return String(localized: "stationary", bundle: .locoKit2)
+        case .moving: return String(localized: "moving", bundle: .locoKit2)
         }
     }
     

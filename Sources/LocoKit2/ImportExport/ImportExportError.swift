@@ -66,68 +66,68 @@ public enum ImportExportError: Error {
 // BIG-795: without this, `localizedDescription` is the NSError bridge's "The operation couldn't be
 // completed. (LocoKit2.ImportExportError error 6.)", which the Import Incomplete cover and the
 // restore/export alerts show to the user. One user-facing sentence per group of cases, from this
-// package's own catalog (`bundle: .module`, as RecordingState and ActivityType do).
+// package's own catalog (`bundle: .locoKit2`, as RecordingState and ActivityType do).
 extension ImportExportError: LocalizedError {
 
     public var errorDescription: String? {
         switch self {
         case .exportInProgress, .importInProgress, .importAlreadyInProgress, .partialImportInProgress:
-            return String(localized: "Another import or export is already running.", bundle: .module)
+            return String(localized: "Another import or export is already running.", bundle: .locoKit2)
         case .exportNotInitialised, .importNotInitialised:
-            return String(localized: "The import couldn't be set up. Please try again.", bundle: .module)
+            return String(localized: "The import couldn't be set up. Please try again.", bundle: .locoKit2)
         case .manifestUnreadable:
-            return String(localized: "The backup's manifest couldn't be read.", bundle: .module)
+            return String(localized: "The backup's manifest couldn't be read.", bundle: .locoKit2)
         case .manifestMissingButDataPresent:
-            return String(localized: "The backup folder has data but no manifest, so nothing was overwritten.", bundle: .module)
+            return String(localized: "The backup folder has data but no manifest, so nothing was overwritten.", bundle: .locoKit2)
         case .missingMetadata:
-            return String(localized: "The backup is missing its \(Self.part("metadata")).", bundle: .module)
+            return String(localized: "The backup is missing its \(Self.part("metadata")).", bundle: .locoKit2)
         case .missingPlacesDirectory:
-            return String(localized: "The backup is missing its \(Self.part("places")).", bundle: .module)
+            return String(localized: "The backup is missing its \(Self.part("places")).", bundle: .locoKit2)
         case .missingItemsDirectory:
-            return String(localized: "The backup is missing its \(Self.part("timeline items")).", bundle: .module)
+            return String(localized: "The backup is missing its \(Self.part("timeline items")).", bundle: .locoKit2)
         case .missingSamplesDirectory:
-            return String(localized: "The backup is missing its \(Self.part("samples")).", bundle: .module)
+            return String(localized: "The backup is missing its \(Self.part("samples")).", bundle: .locoKit2)
         case .missingEdgeRecords:
-            return String(localized: "The backup is missing its \(Self.part("timeline links")).", bundle: .module)
+            return String(localized: "The backup is missing its \(Self.part("timeline links")).", bundle: .locoKit2)
         case .invalidBookmark, .securityScopeAccessDenied:
-            return String(localized: "Access to the backup folder was lost. Choose the folder again.", bundle: .module)
+            return String(localized: "Access to the backup folder was lost. Choose the folder again.", bundle: .locoKit2)
         case .databaseConnectionFailed, .missingLocoKitDatabase, .missingArcAppDatabase:
-            return String(localized: "The old app's database couldn't be opened.", bundle: .module)
+            return String(localized: "The old app's database couldn't be opened.", bundle: .locoKit2)
         case .noBackupSetsFound:
-            return String(localized: "No Arc Timeline 3 backups were found in that folder.", bundle: .module)
+            return String(localized: "No Arc Timeline 3 backups were found in that folder.", bundle: .locoKit2)
         case .insufficientFreeSpace:
-            return String(localized: "There isn't enough free space on this iPhone for the import.", bundle: .module)
+            return String(localized: "There isn't enough free space on this iPhone for the import.", bundle: .locoKit2)
         case .backupFilesNotDownloaded:
-            return String(localized: "Some backup files are still in iCloud. Download them in the Files app, then try again.", bundle: .module)
+            return String(localized: "Some backup files are still in iCloud. Download them in the Files app, then try again.", bundle: .locoKit2)
         case .localCopyMissing:
-            return String(localized: "The import's local copy of the backup is gone. Start the import again.", bundle: .module)
+            return String(localized: "The import's local copy of the backup is gone. Start the import again.", bundle: .locoKit2)
         case .invalidDatabaseSchema:
-            return String(localized: "The backup's database isn't in a format this app can read.", bundle: .module)
+            return String(localized: "The backup's database isn't in a format this app can read.", bundle: .locoKit2)
         case .importCancelled:
-            return String(localized: "The import was cancelled.", bundle: .module)
+            return String(localized: "The import was cancelled.", bundle: .locoKit2)
         case .placeImportFailed:
-            return String(localized: "Importing the backup's \(Self.part("places")) failed.", bundle: .module)
+            return String(localized: "Importing the backup's \(Self.part("places")) failed.", bundle: .locoKit2)
         case .timelineItemImportFailed:
-            return String(localized: "Importing the backup's \(Self.part("timeline items")) failed.", bundle: .module)
+            return String(localized: "Importing the backup's \(Self.part("timeline items")) failed.", bundle: .locoKit2)
         case .sampleImportFailed:
-            return String(localized: "Importing the backup's \(Self.part("samples")) failed.", bundle: .module)
+            return String(localized: "Importing the backup's \(Self.part("samples")) failed.", bundle: .locoKit2)
         case .noteImportFailed:
-            return String(localized: "Importing the backup's \(Self.part("notes")) failed.", bundle: .module)
+            return String(localized: "Importing the backup's \(Self.part("notes")) failed.", bundle: .locoKit2)
         case .validationFailed:
-            return String(localized: "The imported data didn't pass its checks.", bundle: .module)
+            return String(localized: "The imported data didn't pass its checks.", bundle: .locoKit2)
         case .iCloudNotAvailable:
-            return String(localized: "iCloud Drive isn't available on this iPhone.", bundle: .module)
+            return String(localized: "iCloud Drive isn't available on this iPhone.", bundle: .locoKit2)
         case .deviceIdentifierUnavailable:
-            return String(localized: "This iPhone's identifier couldn't be read.", bundle: .module)
+            return String(localized: "This iPhone's identifier couldn't be read.", bundle: .locoKit2)
         case .exportIdMismatch:
-            return String(localized: "This backup belongs to a different export.", bundle: .module)
+            return String(localized: "This backup belongs to a different export.", bundle: .locoKit2)
         }
     }
 
     /// The noun slot of the two format sentences, translated on its own so each language orders
     /// the sentence as it likes
     private static func part(_ key: String.LocalizationValue) -> String {
-        String(localized: key, bundle: .module)
+        String(localized: key, bundle: .locoKit2)
     }
 
 }

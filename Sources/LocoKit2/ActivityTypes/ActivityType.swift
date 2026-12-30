@@ -79,77 +79,77 @@ public enum ActivityType: Int, CaseIterable, Codable, Hashable, Sendable {
     public var displayName: String {
         switch self {
         case .unknown:
-            return String(localized: "unknown", bundle: .module)
+            return String(localized: "unknown", bundle: .locoKit2)
         case .bogus:
-            return String(localized: "bogus", bundle: .module)
+            return String(localized: "bogus", bundle: .locoKit2)
         case .stationary:
-            return String(localized: "stationary", bundle: .module)
+            return String(localized: "stationary", bundle: .locoKit2)
         case .walking:
-            return String(localized: "walking", bundle: .module)
+            return String(localized: "walking", bundle: .locoKit2)
         case .running:
-            return String(localized: "running", bundle: .module)
+            return String(localized: "running", bundle: .locoKit2)
         case .cycling:
-            return String(localized: "cycling", bundle: .module)
+            return String(localized: "cycling", bundle: .locoKit2)
         case .car:
-            return String(localized: "car", bundle: .module)
+            return String(localized: "car", bundle: .locoKit2)
         case .airplane:
-            return String(localized: "airplane", bundle: .module)
+            return String(localized: "airplane", bundle: .locoKit2)
         case .train:
-            return String(localized: "train", bundle: .module)
+            return String(localized: "train", bundle: .locoKit2)
         case .bus:
-            return String(localized: "bus", bundle: .module)
+            return String(localized: "bus", bundle: .locoKit2)
         case .motorcycle:
-            return String(localized: "motorcycle", bundle: .module)
+            return String(localized: "motorcycle", bundle: .locoKit2)
         case .boat:
-            return String(localized: "boat", bundle: .module)
+            return String(localized: "boat", bundle: .locoKit2)
         case .tram:
-            return String(localized: "tram", bundle: .module)
+            return String(localized: "tram", bundle: .locoKit2)
         case .tractor:
-            return String(localized: "tractor", bundle: .module)
+            return String(localized: "tractor", bundle: .locoKit2)
         case .tuktuk:
-            return String(localized: "tuk-tuk", bundle: .module)
+            return String(localized: "tuk-tuk", bundle: .locoKit2)
         case .songthaew:
-            return String(localized: "songthaew", bundle: .module)
+            return String(localized: "songthaew", bundle: .locoKit2)
         case .scooter:
-            return String(localized: "scooter", bundle: .module)
+            return String(localized: "scooter", bundle: .locoKit2)
         case .metro:
-            return String(localized: "metro", bundle: .module)
+            return String(localized: "metro", bundle: .locoKit2)
         case .cableCar:
-            return String(localized: "cable car", bundle: .module)
+            return String(localized: "cable car", bundle: .locoKit2)
         case .funicular:
-            return String(localized: "funicular", bundle: .module)
+            return String(localized: "funicular", bundle: .locoKit2)
         case .chairlift:
-            return String(localized: "chairlift", bundle: .module)
+            return String(localized: "chairlift", bundle: .locoKit2)
         case .skiLift:
-            return String(localized: "ski lift", bundle: .module)
+            return String(localized: "ski lift", bundle: .locoKit2)
         case .taxi:
-            return String(localized: "taxi", bundle: .module)
+            return String(localized: "taxi", bundle: .locoKit2)
         case .hotAirBalloon:
-            return String(localized: "hot air balloon", bundle: .module)
+            return String(localized: "hot air balloon", bundle: .locoKit2)
         case .skateboarding:
-            return String(localized: "skateboarding", bundle: .module)
+            return String(localized: "skateboarding", bundle: .locoKit2)
         case .inlineSkating:
-            return String(localized: "inline skating", bundle: .module)
+            return String(localized: "inline skating", bundle: .locoKit2)
         case .snowboarding:
-            return String(localized: "snowboarding", bundle: .module)
+            return String(localized: "snowboarding", bundle: .locoKit2)
         case .skiing:
-            return String(localized: "skiing", bundle: .module)
+            return String(localized: "skiing", bundle: .locoKit2)
         case .horseback:
-            return String(localized: "horseback", bundle: .module)
+            return String(localized: "horseback", bundle: .locoKit2)
         case .swimming:
-            return String(localized: "swimming", bundle: .module)
+            return String(localized: "swimming", bundle: .locoKit2)
         case .golf:
-            return String(localized: "golf", bundle: .module)
+            return String(localized: "golf", bundle: .locoKit2)
         case .wheelchair:
-            return String(localized: "wheelchair", bundle: .module)
+            return String(localized: "wheelchair", bundle: .locoKit2)
         case .rowing:
-            return String(localized: "rowing", bundle: .module)
+            return String(localized: "rowing", bundle: .locoKit2)
         case .kayaking:
-            return String(localized: "kayaking", bundle: .module)
+            return String(localized: "kayaking", bundle: .locoKit2)
         case .surfing:
-            return String(localized: "surfing", bundle: .module)
+            return String(localized: "surfing", bundle: .locoKit2)
         case .hiking:
-            return String(localized: "hiking", bundle: .module)
+            return String(localized: "hiking", bundle: .locoKit2)
         }
     }
 

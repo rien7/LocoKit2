@@ -51,17 +51,17 @@ extension TimelineItem {
             // no place - need samples for isWorthKeeping distinction
             // but if samples aren't loaded, return generic title instead of error
             guard let samples, !samples.isEmpty else {
-                return String(localized: "Visit", bundle: .module)
+                return String(localized: "Visit", bundle: .locoKit2)
             }
             do {
                 if try isWorthKeeping {
-                    return String(localized: "Unknown Place", bundle: .module)
+                    return String(localized: "Unknown Place", bundle: .locoKit2)
                 }
-                return String(localized: "Brief Stop", bundle: .module)
+                return String(localized: "Brief Stop", bundle: .locoKit2)
 
             } catch {
                 Log.error(error, subsystem: .timeline)
-                return String(localized: "Visit", bundle: .module)
+                return String(localized: "Visit", bundle: .locoKit2)
             }
         }
 
@@ -72,7 +72,7 @@ extension TimelineItem {
         do {
             if requireSamplesForTrips || samples != nil {
                 if try isDataGap {
-                    return String(localized: "Data Gap", bundle: .module)
+                    return String(localized: "Data Gap", bundle: .locoKit2)
                 }
             }
 
@@ -80,11 +80,11 @@ extension TimelineItem {
                 return activityType.displayName.capitalized
             }
 
-            return String(localized: "Transport", bundle: .module)
+            return String(localized: "Transport", bundle: .locoKit2)
 
         } catch {
             Log.error(error, subsystem: .timeline)
-            return String(localized: "Error", bundle: .module)
+            return String(localized: "Error", bundle: .locoKit2)
         }
     }
 

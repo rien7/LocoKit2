@@ -26,17 +26,17 @@ public enum RecordingState: Int, Codable, Sendable {
     public var displayName: String {
         switch self {
         case .off:
-            return String(localized: "off", bundle: .module)
+            return String(localized: "off", bundle: .locoKit2)
         case .recording:
-            return String(localized: "recording", bundle: .module)
+            return String(localized: "recording", bundle: .locoKit2)
         case .sleeping:
-            return String(localized: "sleeping", bundle: .module)
+            return String(localized: "sleeping", bundle: .locoKit2)
         case .deepSleeping:
-            return String(localized: "deep sleeping", bundle: .module)
+            return String(localized: "deep sleeping", bundle: .locoKit2)
         case .wakeup:
-            return String(localized: "wakeup", bundle: .module)
+            return String(localized: "wakeup", bundle: .locoKit2)
         case .standby:
-            return String(localized: "standby", bundle: .module)
+            return String(localized: "standby", bundle: .locoKit2)
         }
     }
 
